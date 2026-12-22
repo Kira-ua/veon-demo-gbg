@@ -5,7 +5,7 @@ import { contacts, mailto, nav } from "../data/site";
 <header class="hdr" data-rec="U-R002,D-R002,G-R004,MA-R004">
   <div class="hdr__in">
     <a class="hdr__brand" href="#top" data-rec="P-R002,G-R008" aria-label="Галицька будівельна гільдія, на початок сторінки">
-      <img src="/images/gbg-emblem.svg" width="40" height="40" alt="" />
+      <img src={`${import.meta.env.BASE_URL}images/gbg-emblem.svg`} width="40" height="40" alt="" />
       <span class="hdr__name">Галицька будівельна<br />гільдія</span>
     </a>
     <nav class="hdr__nav" aria-label="Розділи сторінки">
