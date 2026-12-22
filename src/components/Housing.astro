@@ -1,0 +1,73 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NOTE, contacts, housing, mailto } from "../data/site";
+---
+<Section id="zhytlo" rec="U-R003,U-R002,G-R004,MA-R004" class="home sec" label="Житло від ГБГ">
+  <div class="container">
+    <h2 class="sec__h2 home__h2">ГБГ — забудовник</h2>
+    <p class="sec__lead home__lead">Власні житлові проєкти компанії. Купівля — через відділ продажу ГБГ.</p>
+    <ul class="home__quick" aria-label="Зв'язок щодо житла">
+      <li><a class="tlink" href={mailto("Питання щодо житла")}><Icon name="mail" size={18} /><span>Написати щодо житла</span></a></li>
+      <li><a class="tlink" href={contacts.phoneMain.href}><Icon name="phone" size={18} /><span>Подзвонити {contacts.phoneMain.label}</span></a></li>
+    </ul>
+
+    <div class="home__grid">
+      <figure class="ph home__ph">
+        <img src="/images/park-inn-1440.webp" srcset="/images/park-inn-640.webp 640w, /images/park-inn-960.webp 960w, /images/park-inn-1440.webp 1440w" sizes="(min-width: 60rem) 56vw, 100vw" width="1440" height="960" alt="Житловий будинок клубного типу «Park Inn», Львів, вул. Ярославенка (візуалізація)" loading="lazy" decoding="async" />
+        <figcaption class="ph__cap">Візуалізація. Житловий будинок клубного типу «Park Inn»</figcaption>
+      </figure>
+
+      <div class="home__side">
+        <ol class="projects">
+          {housing.map((h) => (
+            <li>
+              <span class="projects__name">{h.name}</span>
+              {(h.place || h.status) && <span class="projects__meta">{[h.place, h.status].filter(Boolean).join(", ")}</span>}
+            </li>
+          ))}
+        </ol>
+        <FutureLink note={NOTE}>Усі проєкти житла <Icon name="arrow" size={18} /></FutureLink>
+      </div>
+    </div>
+
+    <div class="sales on-dark">
+      <dl class="pass pass--dark sales__pass">
+        <div><dt>Відділ продажу</dt><dd>{contacts.sales}, Львів</dd></div>
+        <div><dt>Години роботи</dt><dd>{contacts.salesHours}</dd></div>
+        <div><dt>Наявність</dt><dd>Про наявність квартир — за телефоном</dd></div>
+      </dl>
+      <div class="sales__acts">
+        <a class="btn btn--accent sales__call" href={contacts.phoneMain.href}><Icon name="phone" /><span>Подзвонити</span></a>
+        <a class="btn btn--outline-dark" href={mailto("Питання щодо житла")}><Icon name="mail" /><span>Написати</span></a>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .home__h2 { font-size: clamp(2.5rem, 1.2rem + 5.2vw, 6rem); }
+  .home__lead { margin-top: var(--space-2); }
+  .home__quick { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+  .home__quick .tlink { font-variant-numeric: tabular-nums; }
+  .home__grid { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+  .home__ph { aspect-ratio: 3 / 2; }
+  .projects { list-style: none; margin: 0 0 var(--space-2); padding: 0; counter-reset: p; }
+  .projects li { display: grid; gap: 2px; padding-block: var(--space-2); border-top: var(--rule) solid var(--color-rule); }
+  .projects li:last-child { border-bottom: var(--rule) solid var(--color-rule); }
+  .projects__name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+  .projects__meta { font-size: var(--text-small); color: var(--color-text-muted); }
+
+  .sales { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding: var(--space-3); background: var(--color-ink); color: var(--color-on-dark); }
+  .sales__acts { display: grid; gap: var(--space-1); align-content: end; }
+  .sales__acts .btn { justify-content: center; }
+  .sales__call { min-height: 52px; }
+
+  @media (min-width: 40rem) { .sales__acts { grid-template-columns: max-content max-content; } }
+  @media (min-width: 60rem) {
+    .home__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: calc(var(--gap) * 2 + (100% - 11 * var(--gap)) / 12); align-items: start; }
+    .sales { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding: var(--space-4); column-gap: var(--space-6); }
+    .sales__acts { justify-content: end; }
+  }
+</style>

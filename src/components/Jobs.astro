@@ -1,0 +1,29 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NOTE, mailto, vacancies } from "../data/site";
+const text = vacancies.join(", ");
+---
+<Section id="vakansii" rec="U-R011" class="jobs" label="Робота в ГБГ">
+  <div class="container jobs__in">
+    <h2 class="sec__h2 jobs__h2">Робота в ГБГ</h2>
+    <div class="jobs__body">
+      <p class="jobs__list">Шукаємо: {text}.</p>
+      <div class="jobs__acts">
+        <a class="btn btn--outline" href={mailto("Вакансія")}><Icon name="mail" /><span>Надіслати резюме</span></a>
+        <FutureLink note={NOTE}>Усі вакансії <Icon name="arrow" size={18} /></FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .jobs__in { display: grid; gap: var(--space-3); }
+  .jobs__h2 { font-size: var(--text-h2); }
+  .jobs__list { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); line-height: 1.25; max-width: 40ch; }
+  .jobs__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); }
+  @media (min-width: 60rem) {
+    .jobs__in { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap); align-items: start; }
+  }
+</style>

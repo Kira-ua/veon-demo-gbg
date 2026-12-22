@@ -1,0 +1,62 @@
+---
+// Close of the page: the yellow sign again, with the responsible contacts.
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts, mailto } from "../data/site";
+---
+<Section id="kontakty" rec="U-R002,U-R009,U-R010,P-R005,G-R004,MA-R004" class="ct sec" label="Контакти">
+  <div class="container">
+    <h2 class="sec__h2">Контакти</h2>
+    <a class="ct__phone" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+    <div class="ct__grid">
+      <div class="ct__main">
+        <p class="ct__line"><a href={contacts.phoneCity.href}>{contacts.phoneCity.label}</a></p>
+        <div class="ct__mail">
+          <a class="ct__email" href={mailto("Запит на генпідряд")}>{contacts.email}</a>
+          <button class="ct__copy" type="button" data-copy={contacts.email}>
+            <Icon name="copy" size={18} /><span data-copy-label>Скопіювати</span>
+          </button>
+        </div>
+        <p class="ct__fb"><a class="tlink" href={contacts.facebook} data-rec="MA-R007" rel="noopener" target="_blank"><span>Facebook: gbglviv</span><Icon name="arrow" size={18} /></a></p>
+      </div>
+
+      <div class="ct__plates">
+        <div class="plate on-dark">
+          <dl class="pass pass--dark">
+            <div><dt>Офіс</dt><dd>{contacts.office}</dd></div>
+          </dl>
+          <a class="btn btn--accent" href={contacts.routeHref} rel="noopener" target="_blank"><Icon name="route" /><span>Прокласти маршрут</span></a>
+        </div>
+        <div class="plate on-dark">
+          <dl class="pass pass--dark">
+            <div><dt>Відділ продажу житла</dt><dd>м. Львів, {contacts.sales}</dd></div>
+            <div><dt>Години роботи</dt><dd>{contacts.salesHours}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .ct__grid { display: grid; gap: var(--space-5); margin-top: var(--space-3); }
+  .ct__phone { margin-top: var(--space-4); }
+  .ct__phone { display: inline-block; font-family: var(--font-display); font-weight: 800; font-variation-settings: "SHRP" 40; font-size: clamp(1.5rem, 7.6vw, 6rem); line-height: 1; letter-spacing: -0.02em; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; padding-block: var(--space-1); background-image: linear-gradient(var(--color-ink), var(--color-ink)); background-size: 100% 4px; background-position: 0 100%; background-repeat: no-repeat; }
+  .ct__phone:hover { background-size: 100% 8px; }
+  .ct__line { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); }
+  .ct__line a { text-decoration: none; display: inline-flex; min-height: var(--tap); align-items: center; }
+  .ct__line a:hover { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 6px; }
+  .ct__mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin-top: var(--space-2); }
+  .ct__email { font-weight: 600; font-size: var(--text-lead); min-height: var(--tap); display: inline-flex; align-items: center; text-decoration-thickness: var(--rule); text-underline-offset: 6px; }
+  .ct__copy { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); padding: 0 var(--space-2); border: var(--rule) solid var(--color-ink); background: transparent; color: var(--color-ink); font: 600 var(--text-small)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .ct__copy:hover, .ct__copy:global(.is-done) { background: var(--color-ink); color: var(--color-on-dark); }
+  .ct__fb { margin: var(--space-3) 0 0; }
+  .ct__plates { display: grid; gap: var(--gap); align-content: start; }
+  .plate { display: grid; gap: var(--space-3); padding: var(--space-3); }
+  .plate .btn { justify-self: start; }
+  @media (min-width: 60rem) {
+    .ct__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: calc(var(--gap) * 2 + (100% - 11 * var(--gap)) / 12); }
+    .plate { padding: var(--space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ct__copy { transition: none; } }
+</style>

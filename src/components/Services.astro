@@ -1,0 +1,97 @@
+---
+// Section cut of a building: four stages from ground level up, the general-contracting band runs through all of them.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NOTE, stages } from "../data/site";
+const count = stages.length;
+const works = stages.reduce((n, s) => n + s.works.length, 0);
+---
+<Section id="posluhy" rec="U-R006,U-R014" class="svc sec" label="Види робіт">
+  <div class="container">
+    <div class="svc__head">
+      <h2 class="sec__h2">Вісім видів робіт — один генпідрядник</h2>
+      <p class="sec__lead">Від земляних робіт до оздоблення: роботи згруповані за етапами будівництва. Генеральний підряд охоплює всі етапи.</p>
+    </div>
+
+    <div class="cut" data-cut>
+      <div class="cut__band">
+        <h3 class="cut__band-title">Генеральний підряд</h3>
+        <dl class="cut__facts">
+          <div><dt>видів робіт</dt><dd>{works}</dd></div>
+          <div><dt>етапи будівництва</dt><dd>{count}</dd></div>
+        </dl>
+        <p class="cut__span">{stages[stages.length - 1].name} → {stages[0].name}</p>
+      </div>
+      <div class="cut__floors">
+        {stages.map((s, i) => (
+          <details class="floor" data-stage open style={`--f:${count - 1 - i}`}>
+            <summary class="floor__sum">
+              <span class="floor__name">{s.name}</span>
+              <span class="floor__count">{s.works.length}</span>
+              <span class="floor__chev" aria-hidden="true"></span>
+            </summary>
+            <ul class="floor__works">
+              {s.works.map((w) => <li><FutureLink note={NOTE}>{w}</FutureLink></li>)}
+            </ul>
+          </details>
+        ))}
+        <div class="cut__ground" aria-hidden="true"><span>±0.000</span></div>
+      </div>
+      <!-- after the floors in the DOM: on wide screens it sits under the band, below the floors, so Tab order = visual order -->
+      <div class="cut__more"><FutureLink note={NOTE}>Послуги генерального підряду <Icon name="arrow" size={18} /></FutureLink></div>
+    </div>
+    <p class="svc__all"><FutureLink note={NOTE}>Усі послуги <Icon name="arrow" size={18} /></FutureLink></p>
+  </div>
+</Section>
+
+<style>
+  .svc__head { display: grid; gap: var(--space-2); }
+  .cut { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); margin-top: var(--space-5); }
+  .cut__band { grid-column: 1; grid-row: 1 / span 2; background: var(--color-accent); color: var(--color-accent-ink); transform-origin: bottom; transition: transform 800ms var(--ease-out); display: flex; flex-direction: column; justify-content: flex-end; padding: var(--space-2) var(--space-1); }
+  .cut__band-title { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; line-height: 1; margin: 0; white-space: nowrap; }
+  .cut__more, .cut__facts, .cut__span { display: none; }
+  .cut__facts { margin: 0; }
+  .cut__facts div { display: flex; flex-direction: column-reverse; padding-block: var(--space-2); border-top: var(--rule) solid var(--color-accent-ink); }
+  .cut__facts dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--text-h2); line-height: 1; font-variant-numeric: tabular-nums; }
+  .cut__facts dt { font-weight: 600; }
+  .cut__span { margin: 0; padding-top: var(--space-2); border-top: var(--rule) solid var(--color-accent-ink); font-weight: 600; }
+  .cut__floors { grid-column: 2; grid-row: 1 / span 2; border-top: var(--rule) solid var(--color-ink); }
+  .floor { border-bottom: var(--rule) solid var(--color-ink); background: var(--color-surface); transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-out); }
+  .floor__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2); min-height: 64px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); cursor: pointer; list-style: none; }
+  .floor__sum::-webkit-details-marker { display: none; }
+  .floor__sum:focus-visible { outline-offset: -3px; }
+  .floor__name { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); line-height: 1.1; }
+  .floor__count { font-size: var(--text-small); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .floor__chev { width: 12px; height: 12px; border-right: var(--rule) solid var(--color-ink); border-bottom: var(--rule) solid var(--color-ink); transform: rotate(45deg); transition: transform var(--dur-short) var(--ease-out); }
+  .floor[open] .floor__chev { transform: rotate(-135deg); }
+  .floor__works { list-style: none; margin: 0; padding: 0 var(--space-2) var(--space-3) var(--space-3); display: grid; gap: 0; }
+  .floor__works li { font-size: var(--text-body); }
+  .floor__works :global(.future-link) { font-weight: 500; text-align: start; text-decoration-color: transparent; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+  .floor__works :global(.future-link:hover), .floor__works :global(.future-link:focus-visible) { text-decoration-color: currentColor; }
+  .cut__ground { position: relative; height: var(--space-4); border-top: 6px solid var(--color-ink); margin-top: -2px; }
+  .cut__ground span { position: absolute; right: 0; top: var(--space-1); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .svc__all { margin: var(--space-3) 0 0; }
+
+
+  @media (min-width: 60rem) {
+    .svc__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--space-6); }
+    .cut { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); }
+    /* bottom padding keeps room for .cut__more, which lies over the lower part of the band */
+    .cut__band { justify-content: flex-start; padding: var(--space-4) var(--space-3) calc(var(--space-4) * 2 + var(--tap)); gap: var(--space-3); }
+    .cut__facts { display: block; }
+    .cut__span { display: block; }
+    .cut__band-title { writing-mode: horizontal-tb; transform: none; white-space: normal; font-size: clamp(1.25rem, 2.2vw, 2rem); overflow-wrap: normal; hyphens: none; }
+    .cut__more { display: flex; align-items: flex-end; grid-column: 1; grid-row: 2; position: relative; z-index: 1; color: var(--color-accent-ink); padding: 0 var(--space-3) var(--space-4); transition: opacity var(--dur-mid) var(--ease-out) 600ms; }
+    .floor__sum { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr); cursor: default; padding: var(--space-3) var(--space-4); align-items: start; }
+    .floor__count, .floor__chev { display: none; }
+    .floor { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr); }
+    .floor__sum { grid-column: 1; padding-inline-end: var(--space-2); }
+    .floor__works { grid-column: 2; padding: var(--space-3) var(--space-4) var(--space-3) 0; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); align-content: center; }
+    .cut.is-on .floor { transition-delay: calc(var(--f) * 80ms + 200ms); }
+    .svc__all { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cut__band, .cut__more, .floor, .floor__chev, .floor__works :global(.future-link) { transition: none; }
+  }
+</style>

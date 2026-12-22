@@ -1,0 +1,91 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NOTE, company } from "../data/site";
+const years = [2022, 2023, 2024, 2025];
+---
+<Section id="kompaniia" rec="U-R007" class="co sec on-dark" label="Відкрита компанія">
+  <div class="container">
+    <div class="co__head">
+      <h2 class="sec__h2">Відкрита компанія</h2>
+      <p class="sec__lead">Дані, які можна перевірити в державних реєстрах до першого дзвінка.</p>
+    </div>
+
+    <ul class="docs">
+      <li class="doc">
+        <h3 class="doc__title">Код ЄДРПОУ</h3>
+        <p class="doc__num">{company.edrpou}</p>
+        <p class="doc__src">{company.legal}</p>
+        <button class="doc__copy" type="button" data-copy={company.edrpou}>
+          <Icon name="copy" size={18} /><span data-copy-label>Скопіювати код</span>
+        </button>
+      </li>
+      <li class="doc">
+        <h3 class="doc__title">Декларація про будівельну діяльність</h3>
+        <p class="doc__num">№ {company.declaration}</p>
+        <p class="doc__src">ЄДЕССБ, провадження будівельної діяльності в умовах воєнного стану</p>
+      </li>
+      <li class="doc">
+        <h3 class="doc__title">Ліцензійні записи з 2011 року</h3>
+        <ul class="doc__list">
+          <li><span class="num">АВ595430</span> <span>2011–2014</span></li>
+          <li><span class="num">АЕ 524702</span> <span>з 21.10.2014</span></li>
+          <li><span>Електронна</span> <span>з 23.10.2019</span></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="reports">
+      <p class="reports__lead">Фінансова звітність і аудит — щороку з {years[0]}</p>
+      <div class="reports__side">
+        <p class="reports__text">Звіти про управління та аудиторські висновки з фінансовою звітністю за кожен рік.</p>
+        <ul class="reports__years" aria-label="Звіти та висновки за роками">
+          {years.map((y) => <li><FutureLink note={NOTE}><span class="num">{y}</span></FutureLink></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="co__foot">
+      <p class="co__quote">Засновники компанії — професійні будівельники з великим досвідом роботи. За їхньої безпосередньої участі побудовано, зокрема, ТРК «Кінг-Крос Леополіс» (120&nbsp;000&nbsp;м², Львів) і мережу ТЦ «ВАМ» (30&nbsp;000&nbsp;м², Львів).</p>
+      <dl class="pass pass--dark co__geo">
+        <div><dt>Географія робіт</dt><dd>Львів і Львівська область; окремі об'єкти в Києві та Славуті</dd></div>
+      </dl>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .co__head { display: grid; gap: var(--space-2); }
+  .co .sec__lead { color: var(--color-text-muted-dark); }
+  .docs { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: 0; }
+  .doc { display: grid; align-content: start; gap: var(--space-1); padding-block: var(--space-3); border-top: var(--rule) solid var(--color-text-muted); }
+  .doc__title { font-family: var(--font-body); font-weight: 500; font-size: var(--text-body); color: var(--color-text-muted-dark); margin: 0; }
+  .doc__num { font-family: var(--font-display); font-weight: 800; font-size: var(--text-h3); line-height: 1.1; margin: 0; font-variant-numeric: tabular-nums; user-select: all; overflow-wrap: anywhere; }
+  .doc__src { margin: 0; font-size: var(--text-small); color: var(--color-text-muted-dark); }
+  .doc__list { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; }
+  .doc__list li { display: flex; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-1); border-top: 1px solid var(--color-text-muted); font-weight: 500; }
+  .doc__list li span + span { color: var(--color-text-muted-dark); white-space: nowrap; }
+  .doc__copy { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); margin-top: var(--space-1); padding: 0 var(--space-2); background: transparent; color: var(--color-on-dark); border: var(--rule) solid var(--color-on-dark); font: 600 var(--text-small)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .doc__copy:hover { background: var(--color-on-dark); color: var(--color-ink); }
+  .doc__copy:global(.is-done) { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+
+  .reports { display: grid; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--rule) solid var(--color-accent); }
+  .reports__lead { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--text-h2); line-height: 1.1; letter-spacing: -0.015em; max-width: 18ch; text-wrap: balance; }
+  .reports__text { margin: 0; max-width: 40ch; color: var(--color-text-muted-dark); }
+  .reports__years { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--color-text-muted); }
+  .reports__years li { display: flex; padding-inline-start: var(--space-1); }
+  .reports__years li + li { border-inline-start: 1px solid var(--color-text-muted); }
+  .reports__years li:nth-child(n+3) :global(.future-link__note[aria-hidden="true"]) { left: auto; right: 0; }
+  .co__foot { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+  .co__quote { margin: 0; font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+
+  @media (min-width: 60rem) {
+    .co__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--space-6); }
+    .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-4); }
+    .doc { padding-block: var(--space-3) 0; }
+    .reports { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--space-6); }
+    .co__foot { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-6); align-items: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .doc__copy { transition: none; } }
+</style>

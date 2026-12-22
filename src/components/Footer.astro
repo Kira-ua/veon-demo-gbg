@@ -1,0 +1,44 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { NOTE, company, nav } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="ft on-dark">
+  <div class="container ft__in">
+    <div class="ft__brand">
+      <a href="#top" class="ft__logo" aria-label="Галицька будівельна гільдія, на початок сторінки"><img src="/images/gbg-emblem.svg" width="56" height="56" alt="" /></a>
+      <p class="ft__motto">Будівництво – життя</p>
+    </div>
+    <nav class="ft__nav" aria-label="Розділи сторінки у футері">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="#vakansii">Вакансії</a></li>
+      </ul>
+      <ul>
+        <li><FutureLink note={NOTE}>Новини</FutureLink></li>
+        <li><FutureLink note={NOTE}>Політика конфіденційності</FutureLink></li>
+      </ul>
+    </nav>
+    <p class="ft__legal">© 2011–{year} {company.legal}. ЄДРПОУ <span class="num">{company.edrpou}</span>.</p>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--color-footer); padding-block: var(--space-6) calc(var(--space-6) + 72px); }
+  .ft__in { display: grid; gap: var(--space-4); }
+  .ft__brand { display: flex; align-items: center; gap: var(--space-3); }
+  .ft__logo { display: inline-flex; }
+  .ft__motto { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--text-lead); color: var(--color-accent); }
+  .ft__nav { display: grid; gap: var(--space-2); }
+  .ft__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+  .ft__nav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; font-weight: 500; white-space: nowrap; }
+  .ft__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ft__nav :global(.future-link) { color: var(--color-text-muted-dark); font-weight: 500; white-space: nowrap; }
+  .ft__legal { margin: 0; font-size: var(--text-small); color: var(--color-text-muted-dark); }
+  @media (min-width: 60rem) {
+    .ft { padding-block: var(--space-6); }
+    .ft__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+    .ft__nav { justify-items: end; }
+    .ft__legal { grid-column: 1 / -1; padding-top: var(--space-3); border-top: 1px solid var(--color-text-muted); }
+  }
+</style>

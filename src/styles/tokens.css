@@ -1,0 +1,76 @@
+/* Hallmark · shape: passport-sheets · genre: editorial · theme: custom · job: hire · idea: "Паспорт об'єкта: ГБГ підписується під кожною будівлею, як генпідрядник на щиті будмайданчика" · vibe: "жовтий щит, графіт, точні факти, будмайданчик"
+ * paper: mixed (amber/white/graphite) · accent: #FFBE53 · display: Geologica · body: IBM Plex Sans · hero: жовтий щит із H1 і графітовою табличкою-паспортом · nav: graphite slab with phone and write action · footer: graphite colophon with legal line · imagery: client photos · signature: табличка-паспорт із 63 позначками (41/12/10)
+ * axes: light/geometric-sans/chromatic-amber · surface: absolute · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R (rhythm), щільні таблички чергуються з широким фото житла й розрізом послуг, фон змінюється на кожному блоці */
+/* Hallmark · waive 7b · білий #FFFFFF і білий текст на графіті затверджені в concept.md (B-F011, контраст 14.74:1) · approved client white from the concept palette; tinting would change the brand system */
+/* Hallmark · waive 82 · 63 позначки поруч із числом 63, набраним великим; склад 41 / 12 / 10 з B-F004 · the signature of the concept: each mark is one real client object, grouped by type, not a decorative counter */
+/* Note (Hallmark 23):  жовтий щит на першому екрані й у контактах — posture committed з concept.md (фірмовий #FFBE53, ідея «щит будмайданчика»); текст на ньому графітом 8.95:1 */
+/* Hallmark · answered F4 · одна заливна дія «Подзвонити» на кожному тлі; «Написати» в шапці та в паспорті контурні; фільтр «Усі 63» це стан, не дія · one filled call action per surface, the header write link is outlined, the pressed filter is a state and not a call to action */
+/* Hallmark · answered F19 · гарнітури й накреслення задані концепцією: Geologica 700/800 для заголовків і великих цифр, IBM Plex Sans 400/500/600 для тексту й полів паспорта */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour */
+  --color-accent: #FFBE53;          /* щит: площини, кнопка на графіті, позначки */
+  --color-ink: #282828;             /* текст, шапка, темні таблички */
+  --color-bg: #FFFFFF;
+  --color-surface: #EDEDEA;         /* бетон */
+  --color-footer: #1C1C1C;
+  --color-text: var(--color-ink);
+  --color-on-dark: #FFFFFF;
+  --color-text-muted: #5A5A57;
+  --color-text-muted-dark: #B4B4AE;
+  --color-text-muted-accent: #4A3A12;
+  --color-border-ui: #8A8A85;
+  --color-rule: #282828;
+  --color-accent-ink: #282828;      /* текст на жовтому */
+  --color-focus: var(--color-ink);
+  --color-focus-dark: var(--color-accent);
+
+  /* type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif;
+  --text-h1: clamp(2.5rem, 1.4rem + 4.4vw, 5.25rem);   /* 40 → 84: 4 рядки в 7 колонках */
+  --text-h2: clamp(2rem, 1.45rem + 2.3vw, 3.5rem);       /* 32 → 56 */
+  --text-h3: clamp(1.5rem, 1.32rem + 0.75vw, 2rem);      /* 24 → 32 */
+  --text-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem); /* 19 → 22 */
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); /* 17 → 18 */
+  --text-small: clamp(0.875rem, 0.86rem + 0.06vw, 0.9375rem); /* 14 → 15 */
+  --text-phone: clamp(2.5rem, 1.2rem + 5.2vw, 6rem);
+
+  /* space: base 8 */
+  --space-1: 0.5rem;   /* 8 */
+  --space-2: 1rem;     /* 16 */
+  --space-3: 1.5rem;   /* 24 */
+  --space-4: 2rem;     /* 32 */
+  --space-5: 3rem;     /* 48 */
+  --space-6: 4rem;     /* 64 */
+  --space-7: 6rem;     /* 96 */
+  --space-8: 9rem;     /* 144 */
+  --space: 1.25rem;                 /* поле 20 на 390 */
+  --gap: 1rem;                      /* 16 на 390 */
+  --section-y: 4.5rem;              /* 72 на мобільному */
+  --section-y-dense: 3rem;
+  --container: 82.5rem;             /* 1320 */
+  --rule: 2px;
+
+  /* shape */
+  --radius: 0;
+  --header-h: 56px;
+  --tap: 44px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-mid: 300ms;
+  --dur-long: 400ms;
+  --dur: 600ms;
+}
+@media (min-width: 40rem) {
+  :root { --space: 2.5rem; --gap: 1.5rem; --section-y: 6rem; --section-y-dense: 4rem; }
+}
+@media (min-width: 60rem) {
+  :root { --space: 3.75rem; --gap: 1.5rem; --section-y: 9rem; --section-y-dense: 4rem; --header-h: 72px; }
+}

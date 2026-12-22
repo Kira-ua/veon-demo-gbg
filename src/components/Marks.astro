@@ -1,0 +1,34 @@
+---
+// Signature: one mark per object in the portfolio (B-F004), grouped 41 / 12 / 10.
+import { portfolio } from "../data/site";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const groups = [
+  { key: "residential", n: portfolio.residential, label: "житлових" },
+  { key: "public", n: portfolio.public, label: "громадських" },
+  { key: "industrial", n: portfolio.industrial, label: "промислових" },
+];
+let i = 0;
+---
+<div class:list={["marks", cls]} data-marks>
+  <div class="marks__grid" aria-hidden="true">
+    {groups.map((g) => Array.from({ length: g.n }, () => <i class={`m m--${g.key}`} style={`--i:${i++}`}></i>))}
+  </div>
+  <ul class="marks__legend">
+    {groups.map((g) => <li><i class={`m m--${g.key}`} aria-hidden="true"></i><span><b>{g.n}</b> {g.label}</span></li>)}
+  </ul>
+</div>
+
+<style>
+  .marks__grid { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 4px; max-width: 30rem; }
+  .m { display: block; aspect-ratio: 1; border: var(--rule) solid var(--color-accent); background: var(--color-accent); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); transition-delay: calc(var(--i, 0) * 8ms); }
+  .m--public { background: transparent; }
+  .m--industrial { background: var(--color-text-muted-dark); border-color: var(--color-text-muted-dark); }
+  .marks__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); list-style: none; margin: var(--space-2) 0 0; padding: 0; font-size: var(--text-small); color: var(--color-text-muted-dark); }
+  .marks__legend li { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .marks__legend .m { width: 12px; height: 12px; }
+  .marks__legend b { color: var(--color-on-dark); font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) {
+    .m { transition: none; }
+  }
+</style>

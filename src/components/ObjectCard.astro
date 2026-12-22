@@ -1,0 +1,63 @@
+---
+// Object passport card in three scales: lead (photo 8 + passport 4), pair, rail.
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NOTE, typeLabel, type Obj } from "../data/site";
+interface Props { obj: Obj; size: "lead" | "pair" | "rail"; sizes: string; }
+const { obj, size, sizes } = Astro.props;
+const img = obj.img;
+const srcset = img ? img.widths.map((w) => `/images/${img.base}-${w}.webp ${w}w`).join(", ") : "";
+const alt = `${obj.name}${obj.address ? `, ${obj.address}` : ""}${img?.render ? " (візуалізація)" : ""}`;
+const Tag = size === "rail" ? "li" : "article";
+---
+<Tag class:list={["obj", `obj--${size}`, !img && "obj--noimg"]} data-obj={obj.type}>
+  {img && (
+    <figure class="ph obj__ph">
+      <img src={`/images/${img.base}-${img.widths[img.widths.length - 1]}.webp`} srcset={srcset} sizes={sizes} width={img.w} height={img.h} alt={alt} loading="lazy" decoding="async" />
+      {img.render && <figcaption class="ph__cap">Візуалізація</figcaption>}
+    </figure>
+  )}
+  <div class="obj__body">
+    <div class="obj__top">
+      <span class:list={["tag", obj.done && "tag--done"]}>{obj.done ? "Здано" : "Будується"}</span>
+    </div>
+    <h3 class="obj__name">{obj.name}</h3>
+    <dl class="pass obj__pass">
+      <div><dt>Тип</dt><dd>{typeLabel[obj.type]}</dd></div>
+      {obj.customer && <div><dt>Замовник</dt><dd>{obj.customer}</dd></div>}
+      {obj.address && <div><dt>Адреса</dt><dd>{obj.address}</dd></div>}
+      {obj.area && <div><dt>Площа</dt><dd class="num">{obj.area} м²</dd></div>}
+    </dl>
+    <FutureLink note={NOTE} class="obj__more">Паспорт об'єкта <Icon name="arrow" size={18} /></FutureLink>
+  </div>
+</Tag>
+
+<style>
+  .obj { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; background: var(--color-bg); border: var(--rule) solid var(--color-ink); transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-out); }
+  .obj[hidden] { display: none; }
+  .obj.is-new { opacity: 0; transform: translateY(8px); }
+  .obj__ph { aspect-ratio: 3 / 2; border-bottom: var(--rule) solid var(--color-ink); }
+  .obj--lead .obj__ph { aspect-ratio: 16 / 9; }
+  /* No photo: the passport alone, status and title first, no empty plate */
+  .obj__body { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-3); }
+  .obj__top { display: flex; }
+  .obj__name { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); line-height: 1.3; margin: 0; overflow-wrap: break-word; min-width: 0; }
+  .obj--rail .obj__name { font-size: 1.25rem; }
+  .obj__pass > :global(div) { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-1); padding-block: var(--space-1); }
+  .obj__pass > :global(div:first-child) { padding-top: var(--space-1); border-top: var(--rule) solid var(--color-rule); }
+  .obj :global(.obj__more) { justify-self: start; }
+  @media (hover: hover) {
+    .obj:hover .ph img, .obj:focus-within .ph img { transform: scale(1.03); }
+  }
+  @media (min-width: 60rem) {
+    .obj--lead { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+    .obj--lead .obj__ph { border-bottom: 0; border-inline-end: var(--rule) solid var(--color-ink); aspect-ratio: auto; min-height: 30rem; }
+    .obj--lead .obj__ph img { position: absolute; inset: 0; }
+    .obj--lead .obj__body { padding: var(--space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .obj { transition: none; }
+    .obj.is-new { opacity: 1; transform: none; }
+    .obj:hover .ph img { transform: none; }
+  }
+</style>

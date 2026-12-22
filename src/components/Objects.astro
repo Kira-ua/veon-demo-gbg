@@ -1,0 +1,104 @@
+---
+import Section from "./Section.astro";
+import ObjectCard from "./ObjectCard.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NOTE, lead, pair, rail, portfolio } from "../data/site";
+const filters = [
+  { type: "all", label: "Усі", n: portfolio.total, mark: "all" },
+  { type: "residential", label: "Житлові", n: portfolio.residential, mark: "residential" },
+  { type: "public", label: "Громадські", n: portfolio.public, mark: "public" },
+  { type: "industrial", label: "Промислові", n: portfolio.industrial, mark: "industrial" },
+];
+---
+<Section id="obiekty" rec="U-R005,U-R014,P-R010,P-R011,D-R003" class="objs sec" label="Ключові об'єкти">
+  <div class="container">
+    <div class="objs__head">
+      <h2 class="sec__h2">Від автосалону BMW до цукрового заводу</h2>
+      <p class="sec__lead">Ключові об'єкти з портфоліо: замовник, адреса, площа і стан, як у паспорті на будмайданчику.</p>
+    </div>
+
+    <div class="filter" data-filter role="group" aria-label="Тип об'єктів">
+      {filters.map((f, i) => (
+        <button type="button" data-type={f.type} aria-pressed={i === 0 ? "true" : "false"}>
+          <i class={`fm fm--${f.mark}`} aria-hidden="true"></i>
+          <span>{f.label}</span>
+          <span class="filter__n">{f.n}</span>
+        </button>
+      ))}
+    </div>
+    <p class="objs__note">Цифри біля типів — увесь портфель; нижче ключові об'єкти кожного типу. <span class="visually-hidden" aria-live="polite" data-filter-status></span></p>
+
+    <div class="objs__lead" data-obj-group>
+      <ObjectCard obj={lead} size="lead" sizes="(min-width: 82.5rem) 860px, (min-width: 60rem) 64vw, 100vw" />
+    </div>
+
+    <div class="objs__pair" data-obj-group>
+      {pair.map((o) => <ObjectCard obj={o} size="pair" sizes="(min-width: 60rem) 56vw, 100vw" />)}
+    </div>
+  </div>
+
+  <div class="objs__rail-wrap" data-obj-group>
+    <ul class="rail" id="obj-rail" tabindex="0" aria-label="Ще ключові об'єкти, прокручується вбік" data-rail>
+      {rail.map((o) => <ObjectCard obj={o} size="rail" sizes="(min-width: 60rem) 400px, 80vw" />)}
+    </ul>
+  </div>
+
+  <div class="container objs__all">
+    <FutureLink note={NOTE}>Усі 63 об'єкти <Icon name="arrow" size={18} /></FutureLink>
+    <div class="rail-ctl" data-rail-ctl>
+      <p class="rail-ctl__count" aria-hidden="true"><span data-rail-pos>1</span> / <span data-rail-total>{rail.length}</span></p>
+      <button class="rail-ctl__btn rail-ctl__btn--prev" type="button" aria-controls="obj-rail" aria-label="Попередній об'єкт" data-rail-prev><Icon name="arrow" size={20} /></button>
+      <button class="rail-ctl__btn" type="button" aria-controls="obj-rail" aria-label="Наступний об'єкт" data-rail-next><Icon name="arrow" size={20} /></button>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .objs__head { display: grid; gap: var(--space-2); }
+  /* Four filters wrap onto two rows on phones: nothing is cut by the screen edge */
+  .filter { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-5); }
+  .filter button { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); padding: 0 var(--space-2); border: var(--rule) solid var(--color-border-ui); background: var(--color-bg); color: var(--color-ink); font: 500 var(--text-body)/1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+  .filter button:hover { border-color: var(--color-ink); }
+  .filter button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-on-dark); border-color: var(--color-ink); }
+  .filter__n { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fm { width: 12px; height: 12px; border: var(--rule) solid currentColor; }
+  .fm--residential { background: var(--color-accent); border-color: var(--color-accent-ink); }
+  .fm--public { background: transparent; }
+  .fm--industrial { background: var(--color-text-muted-dark); border-color: var(--color-text-muted); }
+  .fm--all { background: currentColor; }
+  .objs__note { margin: var(--space-2) 0 0; font-size: var(--text-small); color: var(--color-text-muted); }
+  .objs__lead { margin-top: var(--space-4); }
+  .objs__pair { display: grid; gap: var(--gap); margin-top: var(--gap); }
+  [data-obj-group][hidden] { display: none; }
+
+  .objs__rail-wrap { margin-top: var(--gap); }
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16.5rem, 80%); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space); padding: 0 var(--space) var(--space-2); margin: 0; list-style: none; overscroll-behavior-x: contain; }
+  .rail > :global(*) { scroll-snap-align: start; }
+  .rail:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+  .objs__all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
+  /* Rail controls: position counter and arrows; only with the page script (without it the rail is a plain scroller) */
+  .rail-ctl { display: none; align-items: center; gap: var(--space-1); }
+  :global(.js) .rail-ctl { display: flex; }
+  :global(.js) .rail-ctl[hidden] { display: none; }
+  .rail-ctl__count { margin: 0 var(--space-1) 0 0; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 5em; text-align: end; }
+  .rail-ctl__btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: var(--rule) solid var(--color-ink); background: var(--color-bg); color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .rail-ctl__btn:hover { background: var(--color-ink); color: var(--color-on-dark); }
+  .rail-ctl__btn--prev :global(.icon) { transform: scaleX(-1); }
+  .rail-ctl__btn:disabled { opacity: .35; cursor: default; }
+  .rail-ctl__btn:disabled:hover { background: var(--color-bg); color: var(--color-ink); }
+
+  @media (min-width: 40rem) {
+    .rail { grid-auto-columns: minmax(18rem, 45%); }
+  }
+  @media (min-width: 60rem) {
+    .objs__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--space-6); }
+    .objs__pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .rail { grid-auto-columns: 24.5rem; }
+  }
+  @media (min-width: 82.5rem) {
+    .objs__rail-wrap { margin-inline-start: calc((100% - var(--container)) / 2); }
+    .rail { padding-inline-start: 0; scroll-padding-inline: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .filter button, .rail-ctl__btn { transition: none; } }
+</style>

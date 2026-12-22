@@ -1,0 +1,82 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, mailto, nav } from "../data/site";
+---
+<header class="hdr" data-rec="U-R002,D-R002,G-R004,MA-R004">
+  <div class="hdr__in">
+    <a class="hdr__brand" href="#top" data-rec="P-R002,G-R008" aria-label="Галицька будівельна гільдія, на початок сторінки">
+      <img src="/images/gbg-emblem.svg" width="40" height="40" alt="" />
+      <span class="hdr__name">Галицька будівельна<br />гільдія</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-nav>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__acts">
+      <a class="hdr__phone" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+      <a class="hdr__call" href={contacts.phoneMain.href} aria-label={`Подзвонити ${contacts.phoneMain.label}`}><Icon name="phone" /></a>
+      <a class="btn btn--outline-dark hdr__write" href={mailto("Запит на генпідряд")}>Написати</a>
+      <details class="menu" data-menu>
+        <summary class="menu__btn"><span class="menu__open"><Icon name="menu" /></span><span class="menu__close"><Icon name="close" /></span><span>Меню</span></summary>
+        <div class="menu__panel">
+          <ul class="menu__nav">
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+          <ul class="menu__contacts">
+            <li><a href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a></li>
+            <li><a href={contacts.phoneCity.href}>{contacts.phoneCity.label}</a></li>
+            <li><a href={mailto("Запит на генпідряд")}>{contacts.email}</a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--color-ink); color: var(--color-on-dark); }
+  .hdr__in { display: flex; align-items: center; gap: var(--space-3); height: var(--header-h); width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+  .hdr a:focus-visible, .hdr summary:focus-visible { outline: 3px solid var(--color-focus-dark); outline-offset: 2px; }
+  .hdr__brand { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; min-height: var(--tap); flex: none; }
+  .hdr__brand img { width: 40px; height: 40px; }
+  .hdr__name { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; line-height: 1.1; display: none; }
+  .hdr__nav { display: none; margin-inline: auto; }
+  .hdr__nav ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+  .hdr__nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-2); text-decoration: none; font-size: var(--text-small); font-weight: 500; color: var(--color-text-muted-dark); border-bottom: var(--rule) solid transparent; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); white-space: nowrap; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current="true"] { color: var(--color-on-dark); border-bottom-color: var(--color-accent); }
+  .hdr__acts { display: flex; align-items: center; gap: var(--space-1); margin-inline-start: auto; }
+  .hdr__phone { display: none; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; min-height: var(--tap); align-items: center; padding: 0 var(--space-1); }
+  .hdr__phone:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .hdr__call { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); background: var(--color-accent); color: var(--color-ink); }
+  .hdr__call:hover { background: var(--color-on-dark); }
+  .hdr__write { display: none; min-height: var(--tap); }
+
+  .menu { position: static; }
+  .menu__btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); padding: 0 var(--space-1) 0 var(--space-2); cursor: pointer; list-style: none; font-weight: 500; }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu__btn:hover { color: var(--color-accent); }
+  .menu__close { display: none; }
+  .menu[open] .menu__open { display: none; }
+  .menu[open] .menu__close { display: inline-flex; }
+  .menu__open { display: inline-flex; }
+  .menu__panel { position: absolute; inset: var(--header-h) 0 auto 0; background: var(--color-ink); border-top: 1px solid var(--color-text-muted); padding: var(--space-3) var(--space) var(--space-5); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+  .menu__panel ul { list-style: none; margin: 0; padding: 0; }
+  .menu__nav a { display: flex; align-items: center; min-height: 52px; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; text-decoration: none; border-bottom: 1px solid var(--color-text-muted); }
+  .menu__nav a:hover { color: var(--color-accent); }
+  .menu__contacts { margin-top: var(--space-4) !important; display: grid; gap: var(--space-1); }
+  .menu__contacts a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  @media (min-width: 40rem) {
+    .hdr__name { display: block; }
+    .hdr__write { display: inline-flex; }
+  }
+  @media (min-width: 60rem) {
+    .hdr__phone { display: inline-flex; }
+    .hdr__call { display: none; }
+  }
+  @media (min-width: 76rem) {
+    .hdr__nav { display: block; }
+    .menu { display: none; }
+  }
+</style>

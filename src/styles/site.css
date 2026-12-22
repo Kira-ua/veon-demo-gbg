@@ -1,0 +1,104 @@
+/* Shared components of the GBG page: buttons, passport plates, text links, FutureLink, section heads. Tokens only. */
+body { font-size: var(--text-body); font-synthesis: none; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: var(--color-focus-dark); }
+.skip-link { background: var(--color-ink); color: var(--color-on-dark); font-weight: 600; }
+.skip-link:focus-visible { outline-color: var(--color-accent); }
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 52px; padding: 0 var(--space-3); border: var(--rule) solid var(--color-ink); border-radius: var(--radius); background: var(--color-ink); color: var(--color-on-dark); font: 600 var(--text-body)/1.1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-text-muted); border-color: var(--color-text-muted); }
+.btn:active { transform: translateY(1px); }
+.btn--outline { background: transparent; color: var(--color-ink); }
+.btn--outline:hover { background: var(--color-ink); color: var(--color-on-dark); border-color: var(--color-ink); }
+.btn--accent { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); min-height: var(--tap); }
+.btn--accent:hover { background: var(--color-on-dark); border-color: var(--color-on-dark); }
+.btn--accent:focus-visible { outline-color: var(--color-focus-dark); }
+.btn--outline-dark { background: transparent; color: var(--color-on-dark); border-color: var(--color-on-dark); }
+.btn--outline-dark:hover { background: var(--color-on-dark); color: var(--color-ink); }
+.btn--outline-dark:focus-visible { outline-color: var(--color-focus-dark); }
+
+/* Text link with a separate arrow icon */
+.tlink { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); font-weight: 600; text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 6px; }
+.tlink .icon { transition: transform var(--dur-short) var(--ease-out); }
+.tlink:hover { text-decoration-thickness: 3px; }
+@media (hover: hover) { .tlink:hover .icon { transform: translateX(3px); } }
+
+/* Passport plate: <dl>, field / value, 2px rules */
+.pass { margin: 0; }
+.pass > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: var(--space-2); border-top: var(--rule) solid var(--color-rule); }
+.pass > div:first-child { border-top: 0; padding-top: 0; }
+.pass dt { font-size: var(--text-small); color: var(--color-text-muted); }
+.pass dd { margin: 0; font-weight: 500; }
+.pass--dark > div { border-top-color: var(--color-text-muted); }
+.pass--dark dt { color: var(--color-text-muted-dark); }
+@media (min-width: 40rem) {
+  .pass > div { grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-2); align-items: baseline; }
+}
+
+/* Status tag: done = solid, building = outline (no colour coding) */
+.tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--space-1); border: var(--rule) solid var(--color-ink); font-size: var(--text-small); font-weight: 600; line-height: 1; white-space: nowrap; }
+.tag--done { background: var(--color-ink); color: var(--color-on-dark); }
+
+/* FutureLink: a page of the full site; dotted underline + arrow, tooltip on hover and focus */
+.future-link { gap: var(--space-1); min-height: var(--tap); font-weight: 600; text-decoration: underline dotted; text-decoration-thickness: var(--rule); text-underline-offset: 6px; color: inherit; }
+.future-link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.on-dark .future-link:focus-visible { outline-color: var(--color-focus-dark); }
+.future-link .future-link__note[aria-hidden="true"] { left: 0; transform: translate(0, -4px); background: var(--color-ink); color: var(--color-on-dark); font-size: var(--text-small); font-weight: 500; padding: var(--space-1) var(--space-2); text-decoration: none; transition-delay: 0ms; }
+.on-dark .future-link .future-link__note[aria-hidden="true"] { background: var(--color-accent); color: var(--color-ink); }
+.future-link:hover .future-link__note { transform: translate(0, 0); transition-delay: 600ms; }
+.future-link:focus-visible .future-link__note { transform: translate(0, 0); transition-delay: 0ms; }
+
+/* Section head */
+.sec { padding-block: var(--section-y); }
+.sec__h2 { font-family: var(--font-display); font-weight: 800; font-variation-settings: "SHRP" 40; font-size: var(--text-h2); line-height: 1.05; letter-spacing: -0.015em; margin: 0; overflow-wrap: break-word; min-width: 0; }
+.sec__lead { font-size: var(--text-lead); line-height: 1.45; margin: var(--space-2) 0 0; max-width: 40ch; }
+.h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); line-height: 1.15; margin: 0; }
+.on-dark { background: var(--color-ink); color: var(--color-on-dark); }
+
+/* Photo slot */
+.ph { position: relative; margin: 0; overflow: hidden; background: var(--color-surface); }
+.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-long) var(--ease-out); }
+.ph__cap { position: absolute; left: 0; bottom: 0; padding: 4px var(--space-1); background: var(--color-bg); color: var(--color-ink); font-size: var(--text-small); line-height: 1.3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+  .ph img, .tlink .icon { transition: none; }
+}
+
+html { overflow-x: clip; scrollbar-color: var(--color-text-muted) var(--color-surface); }
+body { overflow-x: clip; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+h1, .sec__h2 { text-wrap: balance; }
+a[href^="tel:"] { white-space: nowrap; }
+
+/* Signature marks: hidden only once the page script runs, shown when seen (src/scripts/page.ts) */
+.js .marks:not(.is-on) .marks__grid .m { opacity: 0; transform: scale(.4); }
+@media (prefers-reduced-motion: reduce) { .js .marks:not(.is-on) .marks__grid .m { opacity: 1; transform: none; } }
+
+/* Services cut: the general-contracting band grows from ±0.000, floors appear bottom-up (wide screens) */
+.js .cut:not(.is-on) .cut__band { transform: scaleY(0); }
+@media (min-width: 60rem) { .js .cut:not(.is-on) .floor { opacity: 0; transform: translateY(12px); } .js .cut:not(.is-on) .cut__more { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .js .cut:not(.is-on) .cut__band, .js .cut:not(.is-on) .floor, .js .cut:not(.is-on) .cut__more { transform: none; opacity: 1; } }
+
+/* Section surfaces (the <section> is rendered by Section.astro, so its paper lives here) */
+.objs, .home { background: var(--color-bg); }
+.svc { background: var(--color-surface); }
+.jobs { background: var(--color-surface); padding-block: var(--section-y-dense); border-top: var(--rule) solid var(--color-ink); }
+.ct { background: var(--color-accent); color: var(--color-accent-ink); }
+
+/* Mobile bar: hidden only once the page script runs; slides in after the first screen */
+.js .bar { transform: translateY(110%); visibility: hidden; transition: transform var(--dur-mid) var(--ease-out), visibility 0s linear var(--dur-mid); }
+.js .bar.is-shown { transform: none; visibility: visible; transition: transform var(--dur-mid) var(--ease-out), visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .js .bar, .js .bar.is-shown { transition: none; } }
+
+/* Disabled controls (none on the page today; kept for the full site) */
+button:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+.icon { flex: none; }
+
+/* Focus not obscured (WCAG 2.4.11): keyboard focus and anchors stop clear of the sticky header and, on phones, of the call bar */
+html { --bar-h: calc(48px + 2 * var(--space-1) + env(safe-area-inset-bottom)); scroll-padding-top: calc(var(--header-h) + var(--space-2)); scroll-padding-bottom: calc(var(--bar-h) + var(--space-2)); }
+[id] { scroll-margin-top: 0; }
+@media (min-width: 40rem) { html { scroll-padding-bottom: var(--space-2); } }

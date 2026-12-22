@@ -1,0 +1,16 @@
+---
+// Phones only: call / write bar after the first screen (U-R002). Hidden over the contacts block.
+import Icon from "./Icon.astro";
+import { contacts, mailto } from "../data/site";
+---
+<div class="bar on-dark" data-bar data-rec="U-R002,U-R014,G-R004,MA-R004">
+  <a class="bar__btn bar__call" href={contacts.phoneMain.href}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="bar__btn" href={mailto("Запит на генпідряд")} data-bar-write data-housing={mailto("Питання щодо житла")}><Icon name="mail" /><span>Написати</span></a>
+</div>
+
+<style>
+  .bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-1) var(--space) calc(var(--space-1) + env(safe-area-inset-bottom)); gap: var(--space-1); }
+  .bar__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: 48px; border: var(--rule) solid var(--color-on-dark); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .bar__call { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+  @media (min-width: 40rem) { .bar { display: none; } }
+</style>

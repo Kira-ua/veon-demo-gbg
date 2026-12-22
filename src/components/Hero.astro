@@ -1,0 +1,87 @@
+---
+import Icon from "./Icon.astro";
+import Marks from "./Marks.astro";
+import { company, contacts, mailto, portfolio } from "../data/site";
+---
+<section id="top" class="hero" data-rec="U-R001,U-R002,U-R003,U-R014,G-R004,MA-R004" aria-labelledby="h1">
+  <div class="hero__in">
+    <div class="hero__head">
+      <h1 id="h1" data-rec="D-R004">Генеральний підряд повного циклу у Львові з 2011 року</h1>
+      <p class="hero__lead">Будуємо житлові, громадські та промислові об'єкти у Львові та області: {portfolio.total} у портфоліо.</p>
+    </div>
+
+    <div class="hero__acts">
+      <a class="btn btn--primary hero__call" href={contacts.phoneMain.href}>
+        <Icon name="phone" />
+        <span>Подзвонити <span class="hero__num">{contacts.phoneMain.label}</span></span>
+      </a>
+      <a class="btn btn--outline" href={mailto("Запит на генпідряд")}><Icon name="mail" /><span>Написати</span></a>
+    </div>
+
+    <p class="hero__home"><a class="tlink" href="#zhytlo"><span>Шукаю житло від ГБГ</span><Icon name="arrow" size={18} /></a></p>
+
+    <div class="hero__pass">
+      <dl class="pass pass--dark">
+        <div><dt>Генпідрядник</dt><dd>{company.legal}, з {company.founded} року</dd></div>
+        <div class="pass__wide">
+          <dt>Об'єктів у портфоліо</dt>
+          <dd><span class="pass__big">{portfolio.total}</span><Marks /></dd>
+        </div>
+        <div><dt>Стан</dt><dd>{portfolio.done} зданих, {portfolio.building} будуються</dd></div>
+        <div><dt>Замовники</dt><dd>«Баварія Львів» (BMW), УКУ, «Радехівський цукор»</dd></div>
+        <div><dt>Реєстр</dt><dd>ЄДРПОУ <span class="num">{company.edrpou}</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--color-accent); color: var(--color-ink); }
+  .hero__in {
+    width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "acts" "home" "pass";
+    padding-block: var(--space-4) var(--space-5);
+  }
+  .hero__head { grid-area: head; }
+  .hero__acts { grid-area: acts; }
+  .hero__home { grid-area: home; }
+  .hero__pass { grid-area: pass; }
+
+  h1 { font-family: var(--font-display); font-weight: 800; font-variation-settings: "SHRP" 40; font-size: var(--text-h1); line-height: 1.05; letter-spacing: -0.02em; margin: 0; max-width: 14ch; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .hero__lead { font-size: var(--text-lead); line-height: 1.4; margin: var(--space-3) 0 0; max-width: 34ch; }
+
+  .hero__acts { display: grid; gap: var(--space-1); margin-top: var(--space-4); }
+  .hero__num { font-variant-numeric: tabular-nums; }
+  .hero__home { margin: var(--space-3) 0 0; }
+
+  .hero__pass { margin-top: var(--space-5); background: var(--color-ink); color: var(--color-on-dark); padding: var(--space-3) var(--space-3) var(--space-4); }
+  .hero__pass :global(.pass > div) { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  @media (max-width: 39.99rem) { .hero__pass :global(.pass > div) { grid-template-columns: minmax(0, 1fr); } }
+  .pass__big { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--text-h2); line-height: 1; margin-bottom: var(--space-2); font-variant-numeric: tabular-nums; }
+
+  /* phone: number only on wider screens to keep the button one line */
+  @media (max-width: 23.99rem) { .hero__num { display: none; } }
+  @media (min-width: 40rem) {
+    .hero__acts { grid-template-columns: max-content max-content; }
+  }
+  @media (min-width: 60rem) {
+    .hero__in {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: calc(var(--gap) * 2 + (100% - 11 * var(--gap)) / 12);
+      grid-template-areas: "head pass" "home acts";
+      grid-template-rows: 1fr auto;
+      padding-block: var(--space-6) var(--space-5);
+    }
+    h1 { max-width: none; }
+    /* the link sits on the line of the last passport button, so the shield ends with the passport */
+    .hero__home { align-self: end; margin: 0 0 var(--space-4); }
+    .hero__pass { margin-top: 0; padding: var(--space-4) var(--space-4) var(--space-3); }
+    .hero__acts { margin-top: 0; background: var(--color-ink); padding: 0 var(--space-4) var(--space-4); grid-template-columns: minmax(0, 1fr); }
+    .hero__acts .btn--primary { background: var(--color-accent); color: var(--color-ink); border-color: var(--color-accent); justify-content: center; }
+    .hero__acts .btn--primary:hover { background: var(--color-on-dark); border-color: var(--color-on-dark); }
+    .hero__acts .btn--outline { color: var(--color-on-dark); border-color: var(--color-on-dark); justify-content: center; }
+    .hero__acts .btn--outline:hover { background: var(--color-on-dark); color: var(--color-ink); }
+    .hero__acts .btn:focus-visible { outline-color: var(--color-focus-dark); }
+  }
+</style>
